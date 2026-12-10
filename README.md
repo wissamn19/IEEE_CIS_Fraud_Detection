@@ -27,7 +27,7 @@ Evaluated on a held-out test set (20% of the rows, random split):
 | Metric | Model | Random model |
 |---|---|---|
 | ROC-AUC | 0.938 | 0.50 |
-| PR-AUC | 0.667 | 0.036 (the fraud rate) |
+| PR-AUC | 0.670 | 0.035 (the fraud rate) |
 
 PR-AUC is about 18 times the random baseline.
 
