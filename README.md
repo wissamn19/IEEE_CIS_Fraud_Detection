@@ -31,7 +31,7 @@ Evaluated on a held-out test set (20% of the rows, random split):
 
 PR-AUC is about 18 times the random baseline.
 
-The decision threshold trades fraud caught (recall) against false alarms (precision). These numbers come from an earlier run of the same pipeline (batch size 1,024; ROC-AUC 0.931, PR-AUC 0.626):
+The decision threshold trades fraud caught (recall) against false alarms (precision). These numbers come from an earlier run of the same pipeline (batch size 3,000; ROC-AUC 0.931, PR-AUC 0.626):
 
 | Threshold | Precision | Recall |
 |---|---|---|
