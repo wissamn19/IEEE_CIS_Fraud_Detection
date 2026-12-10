@@ -1,10 +1,10 @@
 import copy
 import os
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+import matplotlib.pyplot as plt
 import torch
 from sklearn.metrics import (average_precision_score, confusion_matrix,
                              precision_score, recall_score, roc_auc_score)
