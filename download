@@ -1,0 +1,19 @@
+# data (large, Kaggle rules)
+data/*
+!data/README.md
+*.csv
+*.zip
+
+# secrets
+kaggle.json
+.env
+
+# python / jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# model files and OS
+*.pt
+.DS_Store
