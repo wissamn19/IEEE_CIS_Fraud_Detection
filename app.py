@@ -1,6 +1,5 @@
 import copy
 import os
-
 import subprocess
 import zipfile
 from pathlib import Path
@@ -39,6 +38,52 @@ class FraudModel(nn.Module):
         x = self.relu(self.dropout(self.bn1(self.hiddenlayer1(x))))
         x = self.relu(self.dropout(self.bn2(self.hiddenlayer2(x))))
         return self.sigmoid(self.outputlayer(x))
+
+
+# ---------------------------------------------------------- dataset download
+@st.cache_resource(show_spinner="Downloading IEEE-CIS transaction data from Kaggle...")
+def ensure_dataset():
+    data_dir = Path("data")
+    csv_path = data_dir / "train_transaction.csv"
+    zip_path = data_dir / "train_transaction.csv.zip"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    if csv_path.exists():
+        return str(csv_path)
+    if zip_path.exists():
+        with zipfile.ZipFile(zip_path) as archive:
+            archive.extract("train_transaction.csv", data_dir)
+        return str(csv_path)
+
+    token = st.secrets.get("KAGGLE_API_TOKEN", "")
+    if not token:
+        raise RuntimeError(
+            "KAGGLE_API_TOKEN is missing. Add it in Streamlit Cloud > Settings > Secrets."
+        )
+
+    env = os.environ.copy()
+    env["KAGGLE_API_TOKEN"] = token
+
+    subprocess.run(
+        [
+            "kaggle", "competitions", "download",
+            "-c", "ieee-fraud-detection",
+            "-f", "train_transaction.csv",
+            "-p", str(data_dir),
+        ],
+        check=True,
+        env=env,
+    )
+
+    if not zip_path.exists():
+        raise FileNotFoundError(
+            f"Kaggle download completed but {zip_path} was not found."
+        )
+
+    with zipfile.ZipFile(zip_path) as archive:
+        archive.extract("train_transaction.csv", data_dir)
+
+    return str(csv_path)
 
 
 # --------------------------------------------------------------- pipeline
@@ -241,13 +286,20 @@ st.title("Fraud detection: every step of the project")
 st.caption("IEEE-CIS Fraud Detection dataset, data treatment then a neural network")
 
 st.sidebar.header("Settings")
-path = st.sidebar.text_input("Dataset file", "data/train_transaction.csv.zip")
+path = "data/train_transaction.csv"
 nrows = st.sidebar.selectbox("Rows to use", [20_000, 50_000, 100_000, 200_000],
                              index=1, format_func=lambda n: f"{n:,}")
-st.sidebar.write("More rows = closer to the notebook results, but slower.")
+st.sidebar.write("More rows = closer to full-dataset behavior, but slower.")
+st.sidebar.caption("Dataset is downloaded from Kaggle on first use; it is not stored in GitHub.")
 
-if not os.path.exists(path):
-    st.error(f"File not found: {path}. Put train_transaction.csv (or .zip) in the data folder.")
+try:
+    path = ensure_dataset()
+except Exception as e:
+    st.error(f"Could not retrieve the dataset from Kaggle: {e}")
+    st.info(
+        "Make sure the Kaggle competition is accessible to your account, "
+        "you have accepted its rules, and KAGGLE_API_TOKEN is set in Streamlit Secrets."
+    )
     st.stop()
 
 info, X_train, y_train, X_test, y_test = run_pipeline(path, nrows)
