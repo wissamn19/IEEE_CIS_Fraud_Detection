@@ -7,6 +7,8 @@ data/*
 # secrets
 kaggle.json
 .env
+.streamlit/secrets.toml
+data/
 
 # python / jupyter
 __pycache__/
@@ -17,3 +19,4 @@ venv/
 # model files and OS
 *.pt
 .DS_Store
+
