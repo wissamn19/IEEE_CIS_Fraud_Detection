@@ -81,7 +81,7 @@ Put the Kaggle file in `data/` first. The sidebar lets you choose how many rows 
 
 Explore the Fraud Detection app in action!
 
-![Fraud Detection App Demo](demo/detection_app.mp4)
+![Fraud Detection App Demo](demo/detection_app.gif)
 
 ### What you can explore
 - Dataset exploration and statistics
