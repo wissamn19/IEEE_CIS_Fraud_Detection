@@ -6,3 +6,4 @@ torch
 torcheval
 streamlit
 jupyter
+kaggle
