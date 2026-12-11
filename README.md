@@ -77,6 +77,21 @@ python -m streamlit run app.py
 
 Put the Kaggle file in `data/` first. The sidebar lets you choose how many rows to use (more rows = closer to the notebook results, but slower).
 
+## Demo
+
+Explore the Fraud Detection app in action!
+
+![Fraud Detection App Demo](assets/app-demo.gif)
+
+### What you can explore
+- Dataset exploration and statistics
+- Data preprocessing step by step
+- Neural network architecture and training
+- Model evaluation (ROC-AUC, PR-AUC, Precision, Recall)
+- Interactive fraud prediction and threshold selection
+
+**Live App:** [Try the Streamlit Demo](https://ieeefrauddetection.streamlit.app/)
+
 ## Project structure
 
 ```
